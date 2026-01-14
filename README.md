@@ -4,88 +4,96 @@ A Django-based web application that uses deep learning models to detect and iden
 
 ## Features
 
-- **Disease Detection**: Upload plant images to detect diseases using trained deep learning models
-- **Plant Information**: Access comprehensive information about various plants and their care
-- **Agricultural News**: Stay updated with the latest agricultural news and developments
-- **Hindi News Support**: Agricultural news available in Hindi for better accessibility
-- **Quick Links**: Easy access to useful agricultural resources
-- **Contact Page**: Get in touch for support and queries
-- **About Section**: Learn more about the project and its mission
+-   **Disease Detection**: Upload plant images to detect diseases using trained deep learning models
+-   **Plant Information**: Access comprehensive information about various plants and their care
+-   **Agricultural News**: Stay updated with the latest agricultural news and developments
+-   **Hindi News Support**: Agricultural news available in Hindi for better accessibility
+-   **Quick Links**: Easy access to useful agricultural resources
+-   **Contact Page**: Get in touch for support and queries
+-   **About Section**: Learn more about the project and its mission
 
 ## Technologies Used
 
-- **Backend**: Django (Python Web Framework)
-- **Machine Learning**: 
-  - TensorFlow/Keras (trained_model.h5)
-  - YOLO (best.pt)
-- **Frontend**: HTML, CSS, JavaScript
-- **Database**: SQLite3
-- **File Upload**: Django Media handling
+-   **Backend**: Django (Python Web Framework)
+-   **Machine Learning**:
+    -   TensorFlow/Keras (trained_model.h5)
+    -   YOLO (best.pt)
+-   **Frontend**: HTML, CSS, JavaScript
+-   **Database**: SQLite3
+-   **File Upload**: Django Media handling
 
 ## Prerequisites
 
 Before running this project, ensure you have the following installed:
 
-- Python 3.7 or higher
-- pip (Python package installer)
-- Git
+-   Python 3.7 or higher
+-   pip (Python package installer)
+-   Git
 
 ## Installation Steps
 
 1. **Clone the Repository**
-   ```bash
-   git clone https://github.com/mrcoder36/Plant-Disease-Detection-and-Management.git
-   cd Plant-Disease-Detection-and-Management
-   ```
+
+    ```bash
+    git clone https://github.com/mrcoder36/Plant-Disease-Detection-and-Management.git
+    cd Plant-Disease-Detection-and-Management
+    ```
 
 2. **Create a Virtual Environment** (Recommended)
-   ```bash
-   # On Windows
-   python -m venv venv
-   venv\Scripts\activate
 
-   # On macOS/Linux
-   python3 -m venv venv
-   source venv/bin/activate
-   ```
+    ```bash
+    # On Windows
+    python -m venv venv
+    venv\Scripts\activate
+
+    # On macOS/Linux
+    python3 -m venv venv
+    source venv/bin/activate
+    ```
 
 3. **Install Required Dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
+
+    ```bash
+    pip install -r requirements.txt
+    ```
 
 4. **Apply Database Migrations**
-   ```bash
-   python manage.py migrate
-   ```
+
+    ```bash
+    python manage.py migrate
+    ```
 
 5. **Create a Superuser** (Optional, for admin access)
-   ```bash
-   python manage.py createsuperuser
-   ```
-   Follow the prompts to set up admin credentials.
+
+    ```bash
+    python manage.py createsuperuser
+    ```
+
+    Follow the prompts to set up admin credentials.
 
 6. **Collect Static Files** (If needed)
-   ```bash
-   python manage.py collectstatic
-   ```
+    ```bash
+    python manage.py collectstatic
+    ```
 
 ## Running the Project
 
 1. **Start the Development Server**
-   ```bash
-   python manage.py runserver
-   ```
+
+    ```bash
+    python manage.py runserver
+    ```
 
 2. **Access the Application**
-   - Open your web browser and navigate to: `http://127.0.0.1:8000/`
-   - Admin panel: `http://127.0.0.1:8000/admin/`
+
+    - Open your web browser and navigate to: `http://127.0.0.1:8000/`
+    - Admin panel: `http://127.0.0.1:8000/admin/`
 
 3. **Using the Application**
-   - Navigate to the prediction page
-   - Upload an image of a plant leaf
-   - The system will analyze the image and detect any diseases
-   - View the results along with management recommendations
+    - Navigate to the prediction page
+    - Upload an image of a plant leaf
+    - The system will analyze the image and detect any diseases
+    - View the results along with management recommendations
 
 ## Project Structure
 
@@ -121,30 +129,34 @@ PlantDiseaseDetection/
 ## Model Files
 
 The application uses two pre-trained models for disease detection:
-- **trained_model.h5**: TensorFlow/Keras deep learning model
-- **best.pt**: YOLO object detection model
 
-*Note: Model files are excluded from version control due to their large size. Ensure you have the trained models in the `Prediction/model_files/` directory.*
+-   **trained_model.h5**: TensorFlow/Keras deep learning model
+-   **best.pt**: YOLO object detection model
+
+_Note: Model files are excluded from version control due to their large size. Ensure you have the trained models in the `Prediction/model_files/` directory._
 
 ## Troubleshooting
 
 ### Common Issues
 
 1. **Module Not Found Error**
-   - Ensure all dependencies are installed: `pip install -r requirements.txt`
-   - Verify virtual environment is activated
+
+    - Ensure all dependencies are installed: `pip install -r requirements.txt`
+    - Verify virtual environment is activated
 
 2. **Database Errors**
-   - Run migrations: `python manage.py migrate`
-   - Delete `db.sqlite3` and run migrations again
+
+    - Run migrations: `python manage.py migrate`
+    - Delete `db.sqlite3` and run migrations again
 
 3. **Static Files Not Loading**
-   - Run: `python manage.py collectstatic`
-   - Check `STATIC_URL` and `STATIC_ROOT` in settings.py
+
+    - Run: `python manage.py collectstatic`
+    - Check `STATIC_URL` and `STATIC_ROOT` in settings.py
 
 4. **Model Files Missing**
-   - Ensure model files are present in `Prediction/model_files/`
-   - Download or train the models if necessary
+    - Ensure model files are present in `Prediction/model_files/`
+    - Download or train the models if necessary
 
 ## Contributing
 
@@ -166,9 +178,9 @@ For any queries or support, please use the contact page in the application or cr
 
 ## Acknowledgments
 
-- Thanks to the agricultural research community for disease classification data
-- Built with Django and modern machine learning frameworks
-- Designed to help farmers and gardeners worldwide
+-   Thanks to the agricultural research community for disease classification data
+-   Built with Django and modern machine learning frameworks
+-   Designed to help farmers and gardeners worldwide
 
 ---
 
