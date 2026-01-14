@@ -210,15 +210,21 @@ from django.conf import settings
 from ultralytics import YOLO
 from django.contrib import messages
 from .forms import ContactForm
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 
 # Load YOLO model
 model_path = os.path.join(os.path.dirname(__file__), 'model_files/best.pt')
 model = YOLO(model_path)
 
-# Print the API key to verify it is set correctly
-api_key = "AIzaSyDX2SQ9-1fi2ignqyn_oerIVPPsf4SfkOE"
-print(f"Using API Key: {api_key}")  # Debugging
+# Get API key from environment variable
+api_key = os.getenv('GOOGLE_API_KEY')
+if not api_key:
+    raise ValueError("GOOGLE_API_KEY environment variable not set")
+print(f"Using API Key: {api_key[:10]}...")  # Debugging (partial key only)
 
 genai.configure(api_key=api_key)
 
@@ -331,7 +337,9 @@ def contact(request):
 
 
 def news(request):
-    API_KEY = "36368c8c79fb41f8ae028660bbc06fc1"  # Replace with actual API key
+    API_KEY = os.getenv('NEWS_API_KEY')
+    if not API_KEY:
+        return render(request, 'news.html', {'news': [], 'error': 'News API key not configured'})
 
     # URL for English news related to Indian agriculture
     url_english = f"https://newsapi.org/v2/everything?q=indian+agriculture&language=en&apiKey={API_KEY}"
@@ -352,7 +360,9 @@ def news(request):
 
 
 def hindi_news(request):
-    API_KEY = "36368c8c79fb41f8ae028660bbc06fc1"  # Replace with actual API key
+    API_KEY = os.getenv('NEWS_API_KEY')
+    if not API_KEY:
+        return render(request, 'hindi_news.html', {'news': [], 'error': 'News API key not configured'})
 
     # URL for Hindi news related to Indian agriculture
     url_hindi = f"https://newsapi.org/v2/everything?q=कृषि OR खेती OR किसान&language=hi&apiKey={API_KEY}"

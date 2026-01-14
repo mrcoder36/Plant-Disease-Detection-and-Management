@@ -57,13 +57,34 @@ Before running this project, ensure you have the following installed:
     pip install -r requirements.txt
     ```
 
-4. **Apply Database Migrations**
+4. **Set Up Environment Variables**
+
+    Create a `.env` file in the project root directory and add your API keys:
+
+    ```bash
+    # Copy the example file
+    cp .env.example .env
+    ```
+
+    Then edit the `.env` file and add your actual API keys:
+
+    ```
+    GOOGLE_API_KEY=your_google_api_key_here
+    NEWS_API_KEY=your_news_api_key_here
+    ```
+
+    **Where to get API keys:**
+
+    - **Google Generative AI (Gemini)**: https://makersuite.google.com/app/apikey
+    - **News API**: https://newsapi.org/register
+
+5. **Apply Database Migrations**
 
     ```bash
     python manage.py migrate
     ```
 
-5. **Create a Superuser** (Optional, for admin access)
+6. **Create a Superuser** (Optional, for admin access)
 
     ```bash
     python manage.py createsuperuser
@@ -71,7 +92,7 @@ Before running this project, ensure you have the following installed:
 
     Follow the prompts to set up admin credentials.
 
-6. **Collect Static Files** (If needed)
+7. **Collect Static Files** (If needed)
     ```bash
     python manage.py collectstatic
     ```

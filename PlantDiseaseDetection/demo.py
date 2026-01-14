@@ -1,8 +1,11 @@
 import google.generativeai as genai
 import os
 
-# Set up Gemini API Key
-genai.configure(api_key="AIzaSyDX2SQ9-1fi2ignqyn_oerIVPPsf4SfkOE")
+# Set up Gemini API Key from environment variable
+api_key = os.getenv('GOOGLE_API_KEY')
+if not api_key:
+    raise ValueError("GOOGLE_API_KEY environment variable not set")
+genai.configure(api_key=api_key)
 
 def get_disease_solution(disease_name):
     model = genai.GenerativeModel("gemini-1.5-pro")  # Use the correct model
